@@ -28,7 +28,6 @@ import { SpinnerService } from "../../../../services/spinner.service"
 export class UserComponent {
   public me?: UserDetails
   public id: string | null = null
-  public hasLoaded = false
 
   public groups: string[] = []
   public unselectedGroups: string[] = []
@@ -98,8 +97,6 @@ export class UserComponent {
 
         this.groups = (await this.adminService.groups()).map(g => g.name)
         this.groupAutoFilter()
-
-        this.hasLoaded = true
       } catch (e) {
         console.error(e)
         this.snackbarService.error("Error loading user.")
